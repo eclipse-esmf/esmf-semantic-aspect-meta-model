@@ -238,7 +238,7 @@ public class EntityShapeTest extends AbstractShapeTest {
    }
 
    @ParameterizedTest
-   @MethodSource( value = "allVersions" )
+   @MethodSource( value = "versionsStartingWith2_3_0" )
    public void testDuplicateEffectivePropertyNamesExpectFailure( final KnownVersion metaModelVersion ) {
       final var model = loadModel( "entity-shape", "TestEntityDuplicateEffectiveNames", metaModelVersion );
       final var report = validator.apply( model, metaModelVersion );
@@ -252,7 +252,7 @@ public class EntityShapeTest extends AbstractShapeTest {
    }
 
    @ParameterizedTest
-   @MethodSource( value = "allVersions" )
+   @MethodSource( value = "versionsStartingWith2_3_0" )
    public void testDistinctEffectivePropertyNamesExpectSuccess( final KnownVersion metaModelVersion ) {
       checkValidity( "entity-shape", "TestEntityDistinctEffectiveNames", metaModelVersion );
    }

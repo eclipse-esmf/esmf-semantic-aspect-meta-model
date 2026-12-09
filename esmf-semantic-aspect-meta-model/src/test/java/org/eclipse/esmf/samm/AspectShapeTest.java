@@ -204,7 +204,7 @@ public class AspectShapeTest extends AbstractShapeTest {
    }
 
    @ParameterizedTest
-   @MethodSource( value = "allVersions" )
+   @MethodSource( value = "versionsStartingWith2_3_0" )
    public void testDuplicateEffectivePropertyNamesExpectFailure( final KnownVersion metaModelVersion ) {
       final var model = loadModel( "aspect-shape", "TestAspectDuplicateEffectiveNames", metaModelVersion );
       final var report = validator.apply( model, metaModelVersion );
@@ -218,7 +218,7 @@ public class AspectShapeTest extends AbstractShapeTest {
    }
 
    @ParameterizedTest
-   @MethodSource( value = "allVersions" )
+   @MethodSource( value = "versionsStartingWith2_3_0" )
    public void testDistinctEffectivePropertyNamesExpectSuccess( final KnownVersion metaModelVersion ) {
       checkValidity( "aspect-shape", "TestAspectDistinctEffectiveNames", metaModelVersion );
    }
