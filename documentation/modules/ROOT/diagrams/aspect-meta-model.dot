@@ -34,32 +34,32 @@ digraph aspect_model {
   ]
 
   Aspect [
-    label="{ «Aspect»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «Aspect»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="0,0.38!",
     fillcolor="#7589c8"
   ]
   Property [
-    label="{ «Property»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lexampleValue : \<type\> [0..1]\lsee : anyURI [0..n]\l}",
+    label="{ «Property»|preferredName : langString [0..n]\ldescription : langString [0..n]\lexampleValue : \<type\> or Value [0..1]\lsee : IRI [0..n]\l}",
     pos="0,-1.30!",
     fillcolor="#c5c8d4"
   ]
   Entity [
-    label="{ «Entity»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «Entity»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="0,-2.9!",
     fillcolor="#aeade0"
   ]
   AbstractEntity [
-    label="{ «AbstractEntity»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «AbstractEntity»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="0,-4.5!",
     fillcolor="#aeade0"
   ]
   Operation [
-    label="{ «Operation»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «Operation»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="0,-6.0!",
     fillcolor="#d5bfda"
   ]
   Event [
-    label="{ «Event»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «Event»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="0,-7.5!",
     fillcolor="#b9d8fa"
   ]
@@ -74,7 +74,7 @@ digraph aspect_model {
     fillcolor="#74aeaf"
   ]
   Characteristic [
-    label="{ «Characteristic»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\ldataType : \<type\>\l}",
+    label="{ «Characteristic»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\ldataType : \<type\>\l}",
     pos="5.0,-1.6!",
     fillcolor="#d6e2a6"
   ]
@@ -84,14 +84,24 @@ digraph aspect_model {
     fillcolor="#d6e2a6"
   ]
   Unit [
-    label="{ «Unit»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\lsymbol : string\lconversionFactor : string [0..1]\lnumericConversionFactor : double [0..1]\lcommonCode : string [0..1]\l}",
+    label="{ «Unit»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\lsymbol : string [0..1]\lconversionFactor : string [0..1]\lnumericConversionFactor : double [0..1]\lcommonCode : string [0..1]\l}",
     pos="5.0,-4.2!",
     fillcolor="#b9ab50"
   ]
   QuantityKind [
-    label="{ «QuantityKind»|name : string\lpreferredName : langString [0..n]\ldescription : langString [0..n]\lsee : anyURI [0..n]\l}",
+    label="{ «QuantityKind»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
     pos="5.0,-6.3!",
     fillcolor="#b9ab50"
+  ]
+  AbstractProperty [
+    label="{ «AbstractProperty»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\l}",
+    pos="5.0,-7.5!",
+    fillcolor="#c5c8d4"
+  ]
+  Value [
+    label="{ «Value»|preferredName : langString [0..n]\ldescription : langString [0..n]\lsee : IRI [0..n]\lvalue : \<type\>\l}",
+    pos="5.0,1.76!",
+    fillcolor="#e8c489"
   ]
 
   // Quantifiable --|> Characteristic
@@ -156,24 +166,33 @@ digraph aspect_model {
   characteristic_west1 [shape="point", pos="3.4,-1.1!", label="", height=0.0, width=0.0]
   property_east1 -> characteristic_west1 [dir="both", arrowhead="none", arrowtail="ediamond", headlabel="1"]
 
+  // Property --[exampleValue]--> Value
+  property_east5 [shape="point", pos="1.6,-0.85!", label="", height=0.0, width=0.0]
+  help29 [shape="point", pos="2.3,-0.85!", label="", height=0.0, width=0.0]
+  help30 [shape="point", pos="2.3,1.6!", label="", height=0.0, width=0.0]
+  value_west1 [shape="point", pos="3.4,1.6!", label="", height=0.0, width=0.0]
+  property_east5 -> help29 [dir="both", arrowhead="none", arrowtail="ediamond"]
+  help29 -> help30 [arrowhead="none"]
+  help30 -> value_west1 [arrowhead="none", headlabel="0..1"]
+
   // Trait --|> Characteristic
   trait_south1 [shape="point", pos="4.0,-0.33!", label="", height=0.0, width=0.0]
-  characteristic_north1 [shape="point", pos="4.0,-0.93!", label="", height=0.0, width=0.0]
+  characteristic_north1 [shape="point", pos="4.0,-1.02!", label="", height=0.0, width=0.0]
   trait_south1 -> characteristic_north1 [arrowhead="empty"]
 
   // Trait --[baseCharacteristic]--> Characteristic
   trait_south2 [shape="point", pos="6.0,-0.33!", label="", height=0.0, width=0.0]
-  characteristic_north2 [shape="point", pos="6.0,-0.93!", label="", height=0.0, width=0.0]
+  characteristic_north2 [shape="point", pos="6.0,-1.02!", label="", height=0.0, width=0.0]
   trait_south2 -> characteristic_north2 [dir="both", arrowhead="none", arrowtail="ediamond", headlabel="1"]
 
-  // Trait --[constraints]--> Constraint
+  // Trait --[constraint]--> Constraint
   trait_west1 [shape="point", pos="3.4,-0.05!", label="", height=0.0, width=0.0]
   help19 [shape="point", pos="3.1,-0.05!", label="", height=0.0, width=0.0]
   constraint_west1 [shape="point", pos="3.4,0.7!", label="", height=0.0, width=0.0]
   help20 [shape="point", pos="3.1,0.7!", label="", height=0.0, width=0.0]
   trait_west1 -> help19 [dir="both", arrowhead="none", arrowtail="ediamond"]
   help19 -> help20 [arrowhead="none"]
-  help20 -> constraint_west1 [arrowhead="none", headlabel="*"]
+  help20 -> constraint_west1 [arrowhead="none", headlabel="1..*"]
 
   // Quantifiable --[unit]--> Unit
   quantifiable_west1 [shape="point", pos="3.4,-2.7!", label="", height=0.0, width=0.0]
@@ -182,11 +201,11 @@ digraph aspect_model {
   help12 [shape="point", pos="3.1,-3.7!", label="", height=0.0, width=0.0]
   quantifiable_west1 -> help11 [dir="both", arrowhead="none", arrowtail="ediamond"]
   help11 -> help12 [arrowhead="none"]
-  help12 -> unit_west1 [arrowhead="none", headlabel="1"]
+  help12 -> unit_west1 [arrowhead="none", headlabel="0..1"]
 
   // Entity --[properties]--> Property
-  property_east2 [shape="point", pos="1.6,-1.9!", label="", height=0.0, width=0.0]
-  help13 [shape="point", pos="1.8,-1.9!", label="", height=0.0, width=0.0]
+  property_east2 [shape="point", pos="1.6,-1.8!", label="", height=0.0, width=0.0]
+  help13 [shape="point", pos="1.8,-1.8!", label="", height=0.0, width=0.0]
   entity_east1 [shape="point", pos="1.6,-2.9!", label="", height=0.0, width=0.0]
   help14 [shape="point", pos="1.8,-2.9!", label="", height=0.0, width=0.0]
   property_east2 -> help13 [arrowhead="none", taillabel="*"]
@@ -203,8 +222,8 @@ digraph aspect_model {
   help16 -> quantitykind_west1 [arrowhead="none", headlabel="*"]
 
   // Unit --[referenceUnit]--> Unit
-  unit_south1 [shape="point", pos="4.0,-5.15!", label="", height=0.0, width=0.0]
-  unit_south2 [shape="point", pos="6.0,-5.15!", label="", height=0.0, width=0.0]
+  unit_south1 [shape="point", pos="4.0,-5.06!", label="", height=0.0, width=0.0]
+  unit_south2 [shape="point", pos="6.0,-5.06!", label="", height=0.0, width=0.0]
   help17 [shape="point", pos="4.0,-5.4!", label="", height=0.0, width=0.0]
   help18 [shape="point", pos="6.0,-5.4!", label="", height=0.0, width=0.0]
   unit_south1 -> help17 [dir="both", arrowhead="none", arrowtail="ediamond"]
@@ -212,22 +231,31 @@ digraph aspect_model {
   help18 -> unit_south2 [arrowhead="none", headlabel="0..1"]
 
   //AbstractEntity --[properties]--> Property
-  property_east4 [shape="point", pos="1.6,-1.7!", label="", height=0.0, width=0.0]
-  help21 [shape="point", pos="2.3,-1.7!", label="", height=0.0, width=0.0]
+  property_east4 [shape="point", pos="1.6,-1.6!", label="", height=0.0, width=0.0]
+  help21 [shape="point", pos="2.3,-1.6!", label="", height=0.0, width=0.0]
   abstract_entity_east1 [shape="point", pos="1.6,-4.5!", label="", height=0.0, width=0.0]
   help22 [shape="point", pos="2.3,-4.5!", label="", height=0.0, width=0.0]
   property_east4 -> help21 [arrowhead="none", taillabel="*"]
   help21 -> help22 [arrowhead="none"]
   help22 -> abstract_entity_east1 [arrowhead="ediamond"]
 
+  // AbstractEntity --[properties]--> AbstractProperty
+  abstract_entity_east2 [shape="point", pos="1.6,-4.75!", label="", height=0.0, width=0.0]
+  help27 [shape="point", pos="2.1,-4.75!", label="", height=0.0, width=0.0]
+  help28 [shape="point", pos="2.1,-7.25!", label="", height=0.0, width=0.0]
+  abstract_property_west1 [shape="point", pos="3.4,-7.25!", label="", height=0.0, width=0.0]
+  abstract_entity_east2 -> help27 [dir="both", arrowhead="none", arrowtail="ediamond"]
+  help27 -> help28 [arrowhead="none"]
+  help28 -> abstract_property_west1 [arrowhead="none", headlabel="*"]
+
   // Entity --[extends]--> AbstractEntity
-  entity_south1 [shape="point", pos="-1,-3.46!", label="", height=0.0, width=0.0]
-  abstract_entity_north1 [shape="point", pos="-1,-3.95!", label="", height=0.0, width=0.0]
+  entity_south1 [shape="point", pos="-1,-3.37!", label="", height=0.0, width=0.0]
+  abstract_entity_north1 [shape="point", pos="-1,-4.04!", label="", height=0.0, width=0.0]
   entity_south1 -> abstract_entity_north1 [arrowhead="none", label="0..1"]
 
   // Entity --[extends]--> Entity
-  entity_south2 [shape="point", pos="0,-3.46!", label="", height=0.0, width=0.0]
-  entity_south3 [shape="point", pos="1.3,-3.46!", label="", height=0.0, width=0.0]
+  entity_south2 [shape="point", pos="0,-3.37!", label="", height=0.0, width=0.0]
+  entity_south3 [shape="point", pos="1.3,-3.37!", label="", height=0.0, width=0.0]
   help23 [shape="point", pos="0,-3.7!", label="", height=0.0, width=0.0]
   help24 [shape="point", pos="1.3,-3.7!", label="", height=0.0, width=0.0]
   entity_south2 -> help23 [arrowhead="none", label="0..1"]
@@ -235,8 +263,8 @@ digraph aspect_model {
   help23 -> help24 [arrowhead="none"]
 
   // Abstract Entity --[extends]--> Abstract Entity
-  abstract_entity_south1 [shape="point", pos="0,-5.05!", label="", height=0.0, width=0.0]
-  abstract_entity_south2 [shape="point", pos="1.3,-5.05!", label="", height=0.0, width=0.0]
+  abstract_entity_south1 [shape="point", pos="0,-4.96!", label="", height=0.0, width=0.0]
+  abstract_entity_south2 [shape="point", pos="1.3,-4.96!", label="", height=0.0, width=0.0]
   help25 [shape="point", pos="0,-5.3!", label="", height=0.0, width=0.0]
   help26 [shape="point", pos="1.3,-5.3!", label="", height=0.0, width=0.0]
   abstract_entity_south1 -> help25 [arrowhead="none", label="0..1"]
@@ -251,13 +279,15 @@ digraph aspect_model {
   events_label [label="events", pos="-3.2,-4.0!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   parameters_label [label="parameters", pos="2.6,-5!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   characteristic_label [label="characteristic", pos="2.8,-1.1!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.8, height=0.2, fixedsize=true]
+  exampleValue_label [label="exampleValue", pos="2.3,0.9!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.7, height=0.2, fixedsize=true]
   baseCharacteristic_label [label="baseCharacteristic", pos="5.5,-0.65!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   unit_label [label="unit", pos="3.1,-3.2!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   properties_label2 [label="properties", pos="1.8,-2.15!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   quantityKind_label2 [label="quantityKind", pos="3.2,-5.4!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
   referenceUnit_label2 [label="referenceUnit", pos="4.6,-5.4!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.7, height=0.2, fixedsize=true]
-  constraints_label [label="constraints", pos="3.0,0.35!", color="white", fillcolor="white", fontsize=9, shape="box", width="0.7", height="0.2", fixedsize=true]
+  constraints_label [label="constraint", pos="3.0,0.35!", color="white", fillcolor="white", fontsize=9, shape="box", width="0.7", height="0.2", fixedsize=true]
  properties_label3 [label="properties", pos="2.2,-4.15!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
+ properties_label4 [label="properties", pos="2.1,-6.0!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
  extends_label1 [label="extends", pos="-0.8,-3.8!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
  extends_label2 [label="extends", pos="0.65,-3.7!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]
  extends_label3 [label="extends", pos="0.65,-5.3!", color="white", fillcolor="white", fontsize=9, shape="box", width=0.5, height=0.2, fixedsize=true]

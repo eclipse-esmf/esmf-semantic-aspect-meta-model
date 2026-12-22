@@ -31,7 +31,7 @@ mmm:PropertyUsage rdfs:subClassOf rdfs:Class .
 # Meta model concepts
 samm:Aspect rdfs:subClassOf mmm:NamedConcept, mmm:ConceptWithProperties ;
    rdfs:label "Aspect" ;
-   rdfs:comment "An Aspect is the root element of each Aspect Model and has a number of Properties and Operations." .
+   rdfs:comment "An Aspect is the root element of each Aspect Model and has a number of Properties, Operations and Events." .
 
 samm:Entity rdfs:subClassOf mmm:NamedConcept, mmm:ConceptWithProperties ;
    rdfs:label "Entity" ;
@@ -43,7 +43,7 @@ samm:AbstractEntity rdfs:subClassOf mmm:NamedConcept, mmm:ConceptWithProperties 
 
 samm:Property rdfs:subClassOf mmm:NamedConcept ;
    rdfs:label "Property" ;
-   rdfs:comment "A Property represents a named value." .
+   rdfs:comment "A Property describes one named piece of data, for example of an Aspect or an Entity. Its meaning and data type are defined by its Characteristic." .
 
 samm:AbstractProperty rdfs:subClassOf mmm:NamedConcept ;
    rdfs:label "AbstractProperty" ;
@@ -63,7 +63,7 @@ samm:Operation rdfs:subClassOf mmm:NamedConcept ;
 
 samm:Event rdfs:subClassOf mmm:NamedConcept ;
    rdfs:label "Event" ;
-   rdfs:comment "An Event is a model element that represents a single occurence where the timing is important. Assets can for instance emit events to notify other assets in case of special occurences." .
+   rdfs:comment "An Event is a model element that represents a single occurrence where the timing is important. Assets can for instance emit events to notify other assets in case of special occurrences." .
 
 samm:Unit rdfs:subClassOf mmm:NamedConcept ;
    rdfs:label "Unit" ;
@@ -78,8 +78,8 @@ samm:Namespace rdfs:subClassOf mmm:NamedConcept ;
    rdfs:comment "A Namespace can provide a human-readable name and a description for namespaces." .
 
 samm:Value rdfs:subClassOf mmm:ConceptWithProperties ;
-   rdfs:label: "Value" ;
-   rdfs:comment "A type is designed to represent a value enriched with semantic metadata.".
+   rdfs:label "Value" ;
+   rdfs:comment "A Value represents a single constant value that can be enriched with a preferred name, a description and references." .
 
 # Meta meta model attributes used in Shapes
 mmm:listType a rdf:Property ;
