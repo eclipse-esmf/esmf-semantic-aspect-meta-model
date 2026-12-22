@@ -65,7 +65,8 @@ least one preferredName defined with an "en" language tag. | {nok}
 defined multiple times for different languages but only once for a specific language. There should
 be at least one description defined with an "en" language tag. | {nok}
 | `samm:see` | A reference to a related element in an external taxonomy, ontology or other standards
-document. The datatype is `xsd:anyURI`. This attribute may be defined multiple times. | {nok}
+document. The value is an IRI, for example `+<https://www.example.com>+`, and not a literal with the
+datatype `xsd:anyURI`. This attribute may be defined multiple times. | {nok}
 |===
 
 NOTE: Although setting `samm:preferredName` and `samm:description` at least once in every model element

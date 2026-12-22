@@ -18,14 +18,21 @@ be built. The following diagram shows the basic building blocks:
 
 image::aspect-meta-model.svg[width=100%]
 
-* An _Aspect_ is the root element of each Aspect Model and has a number of Properties, Events, and
-  Operations.
+* An _Aspect_ is the root element of each Aspect Model.
 This element is mandatory and _must_ appear exactly once per model.
 It has any number of Properties, Operations and Events ([0..n]).
 
-* A _Property_ represents a named value.
+* A _Property_ describes one named piece of data, for example of an Aspect or an Entity. Its meaning
+and data type are defined by its Characteristic.
 This element is optional and can appear multiple times in a model ([0..n]).
 One Property has exactly one Characteristic.
+
+* An _Abstract Property_ is similar to a Property, but it has neither a Characteristic nor an example
+value. It can only be used in an _Abstract Entity_. An _Entity_ that extends the _Abstract Entity_
+binds a Characteristic to the Abstract Property using `samm:extends`, see section
+xref:modeling-guidelines.adoc#abstract-entities-with-abstract-properties[Abstract Entities with
+Abstract Properties] for more information.
+This element is optional and can appear multiple times in a model ([0..n]).
 
 * An _Abstract Entity_ is a logical encapsulation of a shared concept. It has any number of
 Properties ([0..n]). An _Abstract Entity_ can extend another _Abstract Entity_ ([0..1]). This
@@ -35,19 +42,31 @@ element is optional and can appear multiple times in a model ([0..n]).
 ([0..n]). An _Entity_ can extend either another _Entity_ ([0..1]) or an _Abstract Entity_ ([0..1]).
 This element is optional and can appear multiple times in a model ([0..n]).
 
+* A _Value_ represents a single constant value that can be enriched with a preferred name, a
+description and references. It is either a named element that can be referenced, or an anonymous
+element that is declared where it is used. It can be the example value of a Property or one of the
+values of an xref:characteristics.adoc#enumeration-characteristic[Enumeration]. In both cases, a
+plain literal can be used instead. See section
+xref:modeling-guidelines.adoc#value-type[Declaring Value] for more information.
+This element is optional and can appear multiple times in a model ([0..n]).
+One Value has exactly one `samm:value`.
+
 * A _Characteristic_ describes a Property's meaning in the context of the Aspect with information
   such as its data type, if it is a collection, that a string value is to be interpreted as one of a
   fixed number of valid states or that a numeric value has an associated physical unit.
-This element is mandatory. It _must_ appear once per Property.
+Each Property _must_ have exactly one Characteristic. An Abstract Property _must not_ have one. One
+Characteristic can be used by multiple Properties. The Characteristics Trait, Either and Collection
+do not always define their own data type.
 
 * A _Trait_ is used to add one or more constraints to a Characteristic ([1..n]), which is referred to
   as the "base Characteristic".
 
 * A _Constraint_ represents a limitation that is applied to a Characteristic (for example on the
-  numeric value range or the maximum length of string).
-This element is optional and can appear multiple times per Characteristic ([0..n]).
+  numeric value range or the maximum length of a string).
+This element is optional. It is added to a Characteristic by using a Trait. One Trait has one or more
+Constraints ([1..n]).
 
-Characteristics, Constraints and element descriptions, are _not part of the data_ an Aspect sends,
+Characteristics, Constraints and element descriptions are _not part of the data_ an Aspect sends,
 but only exist in its model. A number of commonly used Characteristics and Constraints are
 predefined in the scope of the {meta-model-full-name}, see section
 xref:characteristics.adoc#characteristics[Characteristics] for more information.
@@ -58,21 +77,28 @@ xref:characteristics.adoc#characteristics[Characteristics] for more information.
 This element is optional and can appear multiple times per Aspect ([0..n]).
 One Operation has any number of input Properties ([0..n]) and at most one output Property ([0..1]).
 
-* An _Event_ is a model element that represents a single occurence where the timing is important.
-  Assets can for instance emit events to notify other assets in case of special occurences.
+* An _Event_ is a model element that represents a single occurrence where the timing is important.
+  Assets can for instance emit events to notify other assets in case of special occurrences.
 This element is optional and can appear multiple times per Aspect ([0..n]).
 One Event has any number of parameter Properties ([0..n]).
 
 * _xref:characteristics.adoc#quantifiable-characteristic[Quantifiable]_ is the Characteristic that
   makes use of a Unit. Other Characteristics that are derived from Quantifiable have a Unit as well.
 
-* A _Unit_ refers to a physical unit, such as _metre_ or _degree celsius_. A catalog of units are
+* A _Unit_ refers to a physical unit, such as _metre_ or _degree celsius_. A catalog of units is
 predefined in the scope of the {meta-model-full-name}, see section xref:units.adoc[Units] for an
 in-depth description. A custom Unit can be added to a Characteristic, when the Characteristic is
-defined as Quantifiable class. It _must_ appear exactly once per Quantifiable Characteristic.
+defined as Quantifiable class. One Quantifiable Characteristic has at most one Unit ([0..1]), while
+xref:characteristics.adoc#measurement-characteristic[Measurement] and
+xref:characteristics.adoc#duration-characteristic[Duration] _must_ have exactly one Unit.
 
 * A _Quantity Kind_ describes the kind a Unit refers to, such as _length_ or _temperature_.
-This attribute is optional and can appear multiple times per Unit ([0..n]).
+This element is optional and can appear multiple times per Unit ([0..n]).
+
+* A _Namespace_ defines the scope in which model elements are declared. It exists implicitly when an
+element is declared in it. It can also be declared explicitly to add a human-readable name and a
+description, see section xref:modeling-guidelines.adoc#declaring-namespaces[Declaring Namespaces] for
+more information.
 
 
 NOTE: See the sections
